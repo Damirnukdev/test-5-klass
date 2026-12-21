@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Тест по информатике — 5 класс (20 вопросов)</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #eef2ff, #f8fafc);
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 600px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      padding: 20px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .student-badge {
+      font-size: 13px;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: inline-block;
+      font-weight: 600;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #2563eb;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 8px;
+      color: #0f172a;
+    }
+    .form-group {
+      margin-top: 14px;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus {
+      border-color: #2563eb;
+    }
+    .error-msg {
+      color: #dc2626;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+    .question-text {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    button.option {
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 16px;
+      line-height: 1.3;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    button.option:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    button.option:hover:not(:disabled) {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    button.option.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: 600;
+    }
+    button.option.wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+    button.option:disabled {
+      cursor: default;
+    }
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      display: none;
+    }
+    .feedback.ok {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .feedback.err {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .btn-primary {
+      width: 100%;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 14px 22px;
+      font-size: 17px;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    .result-box {
+      text-align: center;
+      padding: 8px 0;
+    }
+    .result-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #f1f5f9;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin: 12px 0;
+    }
+    .score-circle {
+      font-size: 42px;
+      font-weight: 800;
+      color: #2563eb;
+      margin: 12px 0;
+    }
+    .timer-note {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin: 16px 0;
+      font-weight: 600;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Экран старта с вводом ФИ -->
+    <div id="start-screen">
+      <h1>Тест по информатике — 5 класс</h1>
+      <p style="font-size: 15px; color: #475569; margin-bottom: 14px;">
+        Введи свою фамилию и имя, затем нажми «Начать тест». Всего 20 вопросов.
+      </p>
+
+      <div class="form-group">
+        <label for="last-name">Фамилия</label>
+        <input type="text" id="last-name" placeholder="Например: Иванов" autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <label for="first-name">Имя</label>
+        <input type="text" id="first-name" placeholder="Например: Алексей" autocomplete="off" />
+      </div>
+
+      <div class="error-msg" id="name-error">
+        Пожалуйста, напиши и фамилию, и имя!
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" onclick="validateAndStart()">Начать тест</button>
+      </div>
+    </div>
+
+    <!-- Экран вопроса -->
+    <div id="quiz-screen" class="hidden">
+      <div class="student-badge" id="student-badge"></div>
+      <div class="header">
+        <span id="counter">Вопрос 1 из 20</span>
+        <span id="score-live">Баллы: 0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="question-text" id="question-text"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="actions">
+        <button class="btn-primary hidden" id="next-btn" onclick="nextQuestion()">Следующий вопрос →</button>
+      </div>
+    </div>
+
+    <!-- Экран результата -->
+    <div id="result-screen" class="hidden result-box">
+      <h1>Тест завершён!</h1>
+      <p style="font-size: 15px; color: #475569; margin: 6px 0;">Покажи этот экран учителю:</p>
+      <div class="result-name" id="result-name"></div>
+      <div class="score-circle" id="final-score">0 / 20</div>
+      <p id="grade-text" style="font-size: 17px; font-weight: 600;"></p>
+      <div class="timer-note" id="timer-note">
+        Повторное прохождение будет доступно через: <span id="countdown">60</span> сек.
+      </div>
+      <button class="btn-primary" id="retry-btn" disabled onclick="restartWithName()">Пройти заново</button>
+    </div>
+  </div>
+
+  <script>
+    const PAUSE_SECONDS = 60;
+    const STORAGE_KEY = "inf5_active_attempt_v1";
+
+    const questions = [
+      {
+        q: "1. Что изучает наука информатика?",
+        options: ["Информацию и способы работы с ней на компьютере", "Строение растений и животных", "Историю древних государств", "Движение планет"],
+        correct: 0
+      },
+      {
+        q: "2. Какой орган чувств помогает человеку получать большую часть информации об окружающем мире?",
+        options: ["Зрение", "Обоняние", "Вкус", "Осязание"],
+        correct: 0
+      },
+      {
+        q: "3. К какому виду информации относится песня по радио?",
+        options: ["Звуковая", "Графическая", "Числовая", "Текстовая"],
+        correct: 0
+      },
+      {
+        q: "4. К какому виду информации относится рисунок в учебнике?",
+        options: ["Графическая", "Звуковая", "Текстовая", "Вкусовая"],
+        correct: 0
+      },
+      {
+        q: "5. Какое устройство компьютера называют его «мозгом», так как оно обрабатывает информацию?",
+        options: ["Процессор", "Монитор", "Клавиатура", "Принтер"],
+        correct: 0
+      },
+      {
+        q: "6. Какое из этих устройств предназначено для ввода текста в компьютер?",
+        options: ["Клавиатура", "Монитор", "Колонки", "Принтер"],
+        correct: 0
+      },
+      {
+        q: "7. Какое устройство выводит изображение на экран?",
+        options: ["Монитор", "Мышь", "Микрофон", "Сканер"],
+        correct: 0
+      },
+      {
+        q: "8. Для чего нужен принтер?",
+        options: ["Чтобы печатать информацию на бумаге", "Чтобы записывать звук", "Чтобы двигать курсор", "Чтобы хранить файлы без питания"],
+        correct: 0
+      },
+      {
+        q: "9. Где информация хранится на компьютере даже после его выключения?",
+        options: ["В долговременной памяти (на жёстком диске / SSD)", "В оперативной памяти", "В курсоре мыши", "На экране монитора"],
+        correct: 0
+      },
+      {
+        q: "10. Как называется самая маленькая единица измерения информации?",
+        options: ["Бит", "Метр", "Грамм", "Секунда"],
+        correct: 0
+      },
+      {
+        q: "11. Сколько битов содержится в одном байте?",
+        options: ["8 битов", "2 бита", "10 битов", "100 битов"],
+        correct: 0
+      },
+      {
+        q: "12. Что такое файл на компьютере?",
+        options: ["Информация, сохранённая в памяти под определённым именем", "Провод для подключения мыши", "Кнопка выключения компьютера", "Программа для рисования"],
+        correct: 0
+      },
+      {
+        q: "13. Для чего на компьютере создают папки (каталоги)?",
+        options: ["Чтобы удобно хранить и упорядочивать файлы", "Чтобы увеличивать громкость звука", "Чтобы ускорять интернет", "Чтобы очищать экран"],
+        correct: 0
+      },
+      {
+        q: "14. Какая клавиша на клавиатуре удаляет символ СЛЕВА от курсора?",
+        options: ["Backspace", "Enter", "Shift", "Space (Пробел)"],
+        correct: 0
+      },
+      {
+        q: "15. Для чего в текстовом редакторе используют клавишу Enter?",
+        options: ["Чтобы перейти на новую строку (создать новый абзац)", "Чтобы удалить весь текст", "Чтобы сделать текст жирным", "Чтобы закрыть компьютер"],
+        correct: 0
+      },
+      {
+        q: "16. Как называется главная программа, которая управляет работой всего компьютера?",
+        options: ["Операционная система", "Калькулятор", "Графический редактор", "Игра"],
+        correct: 0
+      },
+      {
+        q: "17. Что такое компьютерный вирус?",
+        options: ["Вредоносная программа, которая может повредить файлы или украсть данные", "Пыль на экране монитора", "Поломка кнопки на клавиатуре", "Ошибка в рисунке"],
+        correct: 0
+      },
+      {
+        q: "18. Какое правило безопасности в интернете нужно обязательно соблюдать?",
+        options: ["Не сообщать незнакомцам пароли, адрес и личные данные", "Отправлять пароль всем в чате", "Скачивать любые неизвестные файлы", "Всегда переходить по подозрительным ссылкам"],
+        correct: 0
+      },
+      {
+        q: "19. Что такое алгоритм?",
+        options: ["Точная последовательность действий для решения задачи", "Любая картинка на рабочем столе", "Название клавиши на клавиатуре", "Провод от компьютера"],
+        correct: 0
+      },
+      {
+        q: "20. Как называется программа для работы с рисунками и изображениями?",
+        options: ["Графический редактор", "Текстовый редактор", "Антивирус", "Архиватор"],
+        correct: 0
+      }
+    ];
+
+    let studentFullName = "";
+    let currentIndex = 0;
+    let score = 0;
+    let answeredCurrent = false;
+    let lastSelectedIndex = null;
+    let timerId = null;
+
+    function saveState() {
+      try {
+        const state = {
+          studentFullName,
+          currentIndex,
+          score,
+          answeredCurrent,
+          lastSelectedIndex
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function clearState() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function validateAndStart() {
+      const lastName = document.getElementById("last-name").value.trim();
+      const firstName = document.getElementById("first-name").value.trim();
+      const errEl = document.getElementById("name-error");
+
+      if (!lastName || !firstName) {
+        errEl.style.display = "block";
+        return;
+      }
+
+      errEl.style.display = "none";
+      studentFullName = `${lastName} ${firstName}`;
+      currentIndex = 0;
+      score = 0;
+      answeredCurrent = false;
+      lastSelectedIndex = null;
+
+      saveState();
+      showQuizScreen();
+      showQuestion();
+    }
+
+    function restartWithName() {
+      if (!studentFullName) {
+        document.getElementById("result-screen").classList.add("hidden");
+        document.getElementById("start-screen").classList.remove("hidden");
+        return;
+      }
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      currentIndex = 0;
+      score = 0;
+      answeredCurrent = false;
+      lastSelectedIndex = null;
+
+      saveState();
+      showQuizScreen();
+      showQuestion();
+    }
+
+    function showQuizScreen() {
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+      document.getElementById("student-badge").textContent = `Ученик: ${studentFullName}`;
+    }
+
+    function showQuestion() {
+      const item = questions[currentIndex];
+      document.getElementById("counter").textContent = `Вопрос ${currentIndex + 1} из ${questions.length}`;
+      document.getElementById("score-live").textContent = `Баллы: ${score}`;
+      document.getElementById("progress-fill").style.width = `${(currentIndex / questions.length) * 100}%`;
+      document.getElementById("question-text").textContent = item.q;
+
+      const optionsBox = document.getElementById("options");
+      optionsBox.innerHTML = "";
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = optText;
+        btn.onclick = () => selectAnswer(idx, btn);
+        optionsBox.appendChild(btn);
+      });
+
+      const fb = document.getElementById("feedback");
+      fb.className = "feedback";
+      fb.textContent = "";
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.classList.add("hidden");
+
+      if (answeredCurrent && lastSelectedIndex !== null) {
+        renderAnsweredState(lastSelectedIndex, false);
+      }
+    }
+
+    function renderAnsweredState(selectedIndex, shouldIncrementScore) {
+      const item = questions[currentIndex];
+      const allButtons = document.querySelectorAll(".option");
+      let clickedBtn = null;
+
+      allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.correct) {
+          btn.classList.add("correct");
+        }
+        if (idx === selectedIndex) {
+          clickedBtn = btn;
+        }
+      });
+
+      const fb = document.getElementById("feedback");
+      fb.className = "feedback";
+      if (selectedIndex === item.correct) {
+        if (shouldIncrementScore) {
+          score++;
+        }
+        document.getElementById("score-live").textContent = `Баллы: ${score}`;
+        fb.textContent = "Правильно!";
+        fb.classList.add("ok");
+      } else {
+        if (clickedBtn) {
+          clickedBtn.classList.add("wrong");
+        }
+        fb.textContent = `Неправильно. Правильный ответ: ${item.options[item.correct]}`;
+        fb.classList.add("err");
+      }
+
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.textContent = currentIndex === questions.length - 1 ? "Показать результат" : "Следующий вопрос →";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function selectAnswer(selectedIndex) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      lastSelectedIndex = selectedIndex;
+      renderAnsweredState(selectedIndex, true);
+      saveState();
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      answeredCurrent = false;
+      lastSelectedIndex = null;
+      if (currentIndex < questions.length) {
+        saveState();
+        showQuestion();
+      } else {
+        clearState();
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+      document.getElementById("result-name").textContent = studentFullName;
+      document.getElementById("final-score").textContent = `${score} / ${questions.length}`;
+
+      let comment = "";
+      if (score >= 18) comment = "Отлично! Очень сильный результат.";
+      else if (score >= 14) comment = "Хорошо! Небольшие ошибки можно быстро повторить.";
+      else if (score >= 10) comment = "Неплохо, но стоит ещё раз повторить темы.";
+      else comment = "Нужно повторить материал и попробовать снова.";
+      document.getElementById("grade-text").textContent = comment;
+
+      const retryBtn = document.getElementById("retry-btn");
+      const timerNote = document.getElementById("timer-note");
+      const countdownEl = document.getElementById("countdown");
+      let left = PAUSE_SECONDS;
+
+      retryBtn.disabled = true;
+      timerNote.classList.remove("hidden");
+      countdownEl.textContent = left;
+
+      timerId = setInterval(() => {
+        left--;
+        countdownEl.textContent = left;
+        if (left <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          retryBtn.disabled = false;
+          timerNote.textContent = "Пауза завершена. Теперь можно пройти тест заново.";
+        }
+      }, 1000);
+    }
+
+    (function init() {
+      const saved = loadState();
+      if (
+        saved &&
+        saved.studentFullName &&
+        typeof saved.currentIndex === "number" &&
+        saved.currentIndex >= 0 &&
+        saved.currentIndex < questions.length
+      ) {
+        studentFullName = saved.studentFullName;
+        currentIndex = saved.currentIndex;
+        score = typeof saved.score === "number" ? saved.score : 0;
+        answeredCurrent = Boolean(saved.answeredCurrent);
+        lastSelectedIndex = typeof saved.lastSelectedIndex === "number" ? saved.lastSelectedIndex : null;
+        showQuizScreen();
+        showQuestion();
+      }
+    })();
+  </script>
+</body>
+</html>
